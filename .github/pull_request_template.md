@@ -1,14 +1,13 @@
----
-name: Pull request
-about: New feature
-title: ""
-labels: ""
-assignees: THE-Ink-Master
-type:
----
+# Pull request
 
-**Describe additions**
-A description of what you have added.
+**Type of Change**
+What is this pull request about?
+
+- [ ] Bug Fix
+- [ ] New Feature
+
+**Describe additions/bug**
+A description of what you have added or the bug, alongside the issue report if any.
 
 **Additional context**
-Add any other context about what you have added here.
+Add any other context about what you have added/fixed here.
