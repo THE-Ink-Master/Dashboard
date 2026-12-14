@@ -7,7 +7,7 @@
 # To ensure security and compatibility, regularly update the NODE_VERSION ARG to the latest LTS version.
 # ARG NODE_VERSION=26.13-alpine
 
-FROM node:26.14-alpine AS dependencies
+FROM node:26.15-alpine AS dependencies
 
 RUN npm install -g pnpm
 
@@ -24,7 +24,7 @@ RUN pnpm install --frozen-lockfile;
 # Stage 2: Build Next.js application in standalone mode
 # ============================================
 
-FROM node:26.14-alpine AS builder
+FROM node:26.15-alpine AS builder
 
 RUN npm install -g pnpm
 
@@ -56,7 +56,7 @@ RUN pnpm build
 # Stage 3: Run Next.js application
 # ============================================
 
-FROM node:26.14-alpine AS runner
+FROM node:26.15-alpine AS runner
 
 # Set working directory
 WORKDIR /app
