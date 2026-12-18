@@ -3,9 +3,8 @@
 # ============================================
 
 # IMPORTANT: Node.js Version Maintenance
-# This Dockerfile uses Node.js 26.13-alpine, which is the latest LTS version at the time of writing.
-# To ensure security and compatibility, regularly update the NODE_VERSION ARG to the latest LTS version.
-# ARG NODE_VERSION=26.13-alpine
+# This Dockerfile uses Node.js 26.15-alpine, which is the latest LTS version at the time of writing.
+# To ensure security and compatibility, regularly update the version used to the latest LTS version.
 
 FROM node:26.15-alpine AS dependencies
 
@@ -19,6 +18,10 @@ COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* .npmrc* ./
 
 # Install project dependencies with frozen lockfile for reproducible builds
 RUN pnpm install --frozen-lockfile;
+
+# Run eslint and type check to ensure that there are no errors
+RUN pnpm lint
+RUN pnpm typeCheck
 
 # ============================================
 # Stage 2: Build Next.js application in standalone mode

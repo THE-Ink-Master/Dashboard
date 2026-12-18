@@ -111,4 +111,5 @@ The following are planned to be added in the future:
 - Live Twitch channels
 - Home Assistant
 - Uptime Kuma
+- RSS feeds
 - and many more!
